@@ -49,8 +49,6 @@ Choose **Light, Dark, Sepia, or System**. Brightness, contrast, and the original
 
 ## Open. Settle in. Return.
 
-![Reading flow: open a PDF, choose your layout and page colors, read and switch documents, then return to your saved page](docs/assets/reading-flow.svg)
-
 Drag a PDF into the window or press **⌘O**. Use **⌘F** to search and **⌘1 / ⌘2** to fit one or two pages. Remembering your reading position is optional.
 
 ## Small app. Clear numbers.
