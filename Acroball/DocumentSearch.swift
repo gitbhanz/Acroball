@@ -2,7 +2,7 @@ import PDFKit
 import Combine
 
 /// PDFKit searches incrementally. Only the selected match is painted by the viewer.
-final class DocumentSearch: NSObject, ObservableObject, PDFDocumentDelegate {
+final class DocumentSearch: ReaderDocumentDelegate, ObservableObject {
     @Published var query = "" { didSet { if oldValue != query { schedule() } } }
     @Published private(set) var status = ""
     @Published private(set) var count = 0
@@ -15,7 +15,7 @@ final class DocumentSearch: NSObject, ObservableObject, PDFDocumentDelegate {
 
     func bind(_ view: PDFView) {
         pending?.cancel()
-        document?.delegate = nil
+        document?.delegate = ReaderDocumentDelegate.drawingOnly
         document?.cancelFindString()
         runningQuery = nil
         self.view = view

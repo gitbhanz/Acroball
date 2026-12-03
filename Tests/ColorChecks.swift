@@ -50,6 +50,29 @@ extension ReaderChecks {
         try doc.dataRepresentation()!.write(to: url, options: .atomic)
     }
 
+    @MainActor static func captureReaderWindow(_ window: NSWindow, size: CGSize) async throws -> CGImage {
+        let windows = try await SCShareableContent.currentProcess.windows
+        guard let own = windows.first(where: { $0.windowID == CGWindowID(window.windowNumber) }) else {
+            throw Failure(description: "The test window is unavailable")
+        }
+        let config = SCStreamConfiguration()
+        config.width = Int(size.width); config.height = Int(size.height)
+        config.showsCursor = false; config.ignoreShadowsSingleWindow = true
+        config.colorSpaceName = CGColorSpace.sRGB
+        let filter = SCContentFilter(desktopIndependentWindow: own)
+        func capture() async throws -> CGImage {
+            // ScreenCaptureKit can transiently fail to start this window's stream during a repaint.
+            for _ in 0..<3 {
+                do { return try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config) }
+                catch let error as NSError where error.domain == SCStreamErrorDomain && error.code == -3811 {
+                    await settle(0.3)
+                }
+            }
+            return try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+        }
+        return try await capture()
+    }
+
     @MainActor static func colorChecks(in root: URL, model: Workspace, window: NSWindow) async throws {
         let url = root.appendingPathComponent("Color proof.pdf")
         try colorFixture(at: url)
@@ -78,26 +101,7 @@ extension ReaderChecks {
             delta(rgb(rep,x,y),target) < 0.035
         }
         func actualPaper() async throws -> SIMD3<Double> {
-            let windows = try await SCShareableContent.currentProcess.windows
-            guard let own = windows.first(where: { $0.windowID == CGWindowID(window.windowNumber) }) else {
-                throw Failure(description: "The test window is unavailable")
-            }
-            let config = SCStreamConfiguration()
-            config.width = Int(view.bounds.width); config.height = Int(view.bounds.height)
-            config.showsCursor = false; config.ignoreShadowsSingleWindow = true
-            config.colorSpaceName = CGColorSpace.sRGB
-            let filter = SCContentFilter(desktopIndependentWindow: own)
-            func capture() async throws -> CGImage {
-                // ScreenCaptureKit can transiently fail to start this window's stream during a repaint.
-                for _ in 0..<3 {
-                    do { return try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config) }
-                    catch let error as NSError where error.domain == SCStreamErrorDomain && error.code == -3811 {
-                        await settle(0.3)
-                    }
-                }
-                return try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
-            }
-            let shot = try await capture()
+            let shot = try await captureReaderWindow(window, size: view.bounds.size)
             let rep = NSBitmapImageRep(cgImage: shot)
             let p = view.convert(CGPoint(x: 200, y: 200), from: doc.page(at: 0)!)
             return rgb(rep,p.x/view.bounds.width,(view.isFlipped ? p.y : view.bounds.height-p.y)/view.bounds.height)

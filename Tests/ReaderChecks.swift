@@ -159,6 +159,7 @@ struct ReaderChecks {
         times.sort()
         print(String(format: "Warm document selection: median %.1f ms, p95 %.1f ms (24 switches, excludes display time).", times[12], times[22]))
         try await colorChecks(in: root, model: model, window: window)
+        try await linkChecks(in: root, model: model, window: window)
         try await recentChecks(in: root, first: first, other: other)
         try await coverChecks(in: root, model: model)
         withExtendedLifetime(window) {}

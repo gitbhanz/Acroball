@@ -31,7 +31,7 @@ actor CoverLoader {
             return withExtendedLifetime(access) {
                 guard let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .ubiquitousItemDownloadingStatusKey]),
                       values.isRegularFile == true, values.ubiquitousItemDownloadingStatus != .notDownloaded,
-                      let document = PDFDocument(url: url) else { return nil }
+                      let document = ReaderDocumentDelegate.open(url) else { return nil }
                 return render(document)
             }
         }

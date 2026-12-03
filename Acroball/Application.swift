@@ -6,6 +6,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     private lazy var workspace = Workspace()
     private var window: NSWindow?
 
+    init(workspace: Workspace? = nil) {
+        super.init()
+        if let workspace { self.workspace = workspace }
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         installMenus()
         showWindow()

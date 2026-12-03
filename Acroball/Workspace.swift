@@ -189,7 +189,7 @@ final class Workspace: NSObject, ObservableObject, PDFViewDelegate {
         if tabs.contains(where: { $0.id == url }) {
             select(url)
         } else {
-            let doc = await Task.detached(priority: .userInitiated) { PDFDocument(url: url) }.value
+            let doc = await Task.detached(priority: .userInitiated) { ReaderDocumentDelegate.open(url) }.value
             guard let doc else {
                 if let id = request.recentID {
                     if request.generation == recent.generation { locateRecent(id) }

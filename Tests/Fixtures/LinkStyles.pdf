@@ -1,0 +1,66 @@
+%PDF-1.5
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 11 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R /Annots [6 0 R 7 0 R 8 0 R 10 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<<  /Length 121 >>
+stream
+0 0 1 RG 2 w 170 93 46 23 re S BT /F1 14 Tf 30 155 Td (Reference) Tj 0 -45 Td (Chapter two) Tj 0 -45 Td (Publisher) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Annot /Subtype /Link /Rect [24 149 155 174] /Border [0 0 3] /C [0 0 1] /A << /S /URI /URI (https://reader-check.invalid/reference) >> >>
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [24 104 155 129] /BS << /W 3 /S /S >> /C [0 0 1] /Dest [11 0 R /Fit] >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [24 59 155 84] /Border [0 0 3] /C [0 0 1] /AP << /N 9 0 R >> /A << /S /URI /URI (https://reader-check.invalid/reference) >> >>
+endobj
+9 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 131 25] /Resources << >> /Length 60 >>
+stream
+0 0 1 RG 3 w 1.5 1.5 128 22 re S 0 0.65 0 rg 95 6 22 12 re f
+endstream
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Square /Rect [170 145 260 175] /C [0 0 1] /BS << /W 3 >> >>
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<<  /Length 42 >>
+stream
+BT /F1 15 Tf 24 152 Td (Chapter two) Tj ET
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000122 00000 n 
+0000000283 00000 n 
+0000000353 00000 n 
+0000000526 00000 n 
+0000000688 00000 n 
+0000000812 00000 n 
+0000000991 00000 n 
+0000001167 00000 n 
+0000001269 00000 n 
+0000001397 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+1491
+%%EOF
