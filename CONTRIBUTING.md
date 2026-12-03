@@ -15,7 +15,7 @@ personal information from screenshots and logs, including local file paths.
 
 ## Develop and verify
 
-Follow the build instructions in [README.md](README.md). The app uses Apple's
+Follow the [development guide](docs/DEVELOPMENT.md). The app uses Apple's
 system frameworks.
 
 - Preserve sandboxing, read-only document access, and the balance of
@@ -26,7 +26,7 @@ system frameworks.
   app. The `Acroball` directory is synchronized into the Xcode app target.
 - Run `sh Tests/check-reader.sh` for changes to reader or display behavior.
 - Build a universal release and run `sh Tests/check-release.sh` with its app
-  path. See the README for the complete command.
+  path. See the development guide for the complete command.
 
 In your pull request, explain the problem, what changed, the checks you ran,
 and any remaining limitations. Include regression coverage when a behavior
@@ -40,6 +40,7 @@ explicitly if you could not run its window-capture checks.
 | `Acroball/` | App source, entitlements, and assets |
 | `Acroball.xcodeproj/` | Xcode project and shared scheme |
 | `Tests/` | Local verification scripts and synthetic fixture generators |
+| `docs/` | README media, build instructions, and reproducible measurements |
 | `.build/`, `Build/` | Ignored local build products |
 
 Local design-reference directories and Figma files are excluded from Git and

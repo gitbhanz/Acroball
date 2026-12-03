@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-03",
+  "source_commit": "59eb151c85443f149ae45e0d1b22a48ba0ba6551",
+  "source_files_sha256": {
+    "Acroball/Application.swift": "a7bac31e6a936f060b5cce289758ee0563e6b6867665aac68b24164dee2b831c",
+    "Acroball/DocumentCover.swift": "7bbbfc7392c826ea4190ac65f993460aa81f7c12fa35a3f84d1c70e221a44d6d",
+    "Acroball/DocumentSearch.swift": "b8f3e34955a16117c9a79e95a2a62f86be73b5d1734eff03d02d2ec922bcf770",
+    "Acroball/Main.swift": "52f29f425ecd40bf33a1d0ab1d1c50e65a7b7c0d4e39d068e8a67863be482a23",
+    "Acroball/PDFSurface.swift": "e41bfac2d59bc939532f1b0b3a9903b56500cca6b17c268a7a04a348ece8c066",
+    "Acroball/PageContent.swift": "e41818e7e7111240480b2aeae58302f874f63a8103546876d79b47c281fd99b1",
+    "Acroball/PageRenderer.swift": "3b79c0d0b102535d5226c000448384303cc79ef5afbed9471c556358bfca1059",
+    "Acroball/ReaderDocumentDelegate.swift": "a6bfaaceac33437a081f0b4189a6919200483ad215ceac4e9fe17d2b85b3a2f0",
+    "Acroball/ReaderWindow.swift": "4629cd93001418a89af7c14527d86a4663284cea944949535d9c4d1eb45d18a0",
+    "Acroball/ReadingColors.swift": "cf0972da36578f8b83ec4bebac9fe50f0b489b01863d7f8499efc99cbdb4135b",
+    "Acroball/RecentHistory.swift": "4e6c20013b186ec03d70d646ab6857b4b099705b89d4355ab1980de3f7295577",
+    "Acroball/Workspace.swift": "ce82c9b0fd6b351b35d1c300bf596d2cf9ecc928a42214a6590c147c158ef61f"
+  },
+  "macos": "27.0",
+  "cpu": "Apple M1",
+  "system_memory_bytes": 17179869184,
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "release_executable_sha256": "72080615e3529cf6723efaef3802497477dbf2ec1cb3e692e4c2260f2ded13d8",
+  "bundle_bytes": 1229826,
+  "fixture_pages": 250,
+  "fixture_bytes": 473215,
+  "fixture_sha256": "d6532c0c877614b0d93ff22cff6d78388a198d092190310247cc8c2b032c2adc",
+  "idle_rss_median_bytes": 93437952,
+  "reading_rss_median_bytes": 126320640,
+  "reading_rss_max_sample_bytes": 163627008,
+  "sample_interval_seconds": 1,
+  "settle_seconds": 5,
+  "runs": [
+    {
+      "run": 1,
+      "idle_rss_bytes": [
+        105725952,
+        105725952,
+        105529344,
+        105529344,
+        104611840
+      ],
+      "reading_250_pages_rss_bytes": [
+        162103296,
+        163627008,
+        163627008,
+        154501120,
+        144359424
+      ]
+    },
+    {
+      "run": 2,
+      "idle_rss_bytes": [
+        91275264,
+        91160576,
+        91111424,
+        91111424,
+        91111424
+      ],
+      "reading_250_pages_rss_bytes": [
+        126320640,
+        121716736,
+        123305984,
+        122732544,
+        122732544
+      ]
+    },
+    {
+      "run": 3,
+      "idle_rss_bytes": [
+        97959936,
+        97779712,
+        93437952,
+        87195648,
+        87195648
+      ],
+      "reading_250_pages_rss_bytes": [
+        138461184,
+        129007616,
+        125943808,
+        124354560,
+        124256256
+      ]
+    }
+  ],
+  "notes": [
+    "RSS of the main release app process, sampled with ps; includes resident shared pages.",
+    "Same compiled executable UUIDs as the universal release, re-signed with isolated bundle IDs.",
+    "Light appearance, default window, one generated text-only PDF, no scrolling during sampling.",
+    "Steady-state samples are not lifetime peak memory or a guarantee for other documents.",
+    "Screenshot capture uses a separate documentation process and is excluded from these measurements."
+  ],
+  "tab_selection": {
+    "samples": 24,
+    "median_ms": 1.3,
+    "p95_ms": 1.5,
+    "includes_display_time": false
+  }
+}

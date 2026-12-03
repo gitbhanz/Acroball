@@ -3,6 +3,8 @@ Build/
 .DS_Store
 xcuserdata/
 *.xcuserstate
+__pycache__/
+*.py[cod]
 
 # Local design references; not part of the source distribution.
 /Brand/

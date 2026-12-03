@@ -1,109 +1,90 @@
-# Acroball
+<p align="center">
+  <img src="docs/assets/acroball-icon.png" width="104" alt="Acroball logo: an acrobat balancing a ball">
+</p>
 
-A native PDF reader for macOS, built with SwiftUI, AppKit, and PDFKit.
+<h1 align="center">Acroball</h1>
 
-Acroball focuses on reading: switch between documents, fit one page or a
-two-page spread to the window, and adjust the page appearance for comfortable
-reading.
+<p align="center"><strong>Make room for the page.</strong><br>
+A small, native PDF reader for Mac. Comfortable colors. A familiar place to return.</p>
 
-## Features
+<p align="center">
+  <strong>macOS 14+</strong> &nbsp; · &nbsp; Apple silicon &amp; Intel &nbsp; · &nbsp; MIT licensed
+</p>
 
-- Open multiple PDFs through the file picker, drag and drop, or Finder.
-- Switch documents from a sidebar or compact cover rail.
-- Fit a single page or two adjacent pages, zoom, and jump to a page.
-- Search selectable PDF text and move between matches.
-- Choose System, Light, Dark, or Sepia appearance.
-- Save brightness, contrast, and original-color settings for each PDF.
-- Remember reading positions, with an option to turn this off.
-- Reopen recent documents from the last 30 days, or clear the recent list.
+<p align="center">
+  <a href="#why-acroball">Why Acroball</a> &nbsp; · &nbsp;
+  <a href="#your-page-your-light">Screenshots</a> &nbsp; · &nbsp;
+  <a href="#small-app-clear-numbers">Performance</a> &nbsp; · &nbsp;
+  <a href="#try-acroball">Get started</a>
+</p>
 
-Acroball is a reader. It does not provide PDF editing, annotation, or OCR.
+![Acroball in Light mode, with three PDFs open and a two-page reading spread](docs/assets/reading-light.png)
 
-## Build and run
+<p align="center"><sub>A real capture of the current reader, using original sample documents.</sub></p>
 
-The app targets macOS 14 or later on Apple silicon and Intel Macs. Building
-requires the full Xcode installation and its macOS SDK. This checkout was
-validated with Xcode 27.2.
+## Why Acroball?
 
-Open `Acroball.xcodeproj`, select the **Acroball** scheme and **My Mac**, then
-choose **Product > Run**. Acroball builds with Apple’s system frameworks.
+**Comfort reaches the page.** Dark and Sepia change the PDF's page colors. Adjust brightness and contrast for each document, or switch back to its original colors.
 
-To build a universal release from the repository root:
+**Your place stays with you.** Switch between PDFs with their own page and zoom positions. Reopen a document at your saved reading position, and find recent files from the last 30 days.
 
-```sh
-xcodebuild -project Acroball.xcodeproj \
-  -scheme Acroball \
-  -configuration Release \
-  -destination 'generic/platform=macOS' \
-  -derivedDataPath .build/Release \
-  ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO build
+**Give the words some space.** Fit one page or a two-page spread. Collapse the sidebar to a slim cover rail. Search selectable text and jump straight to a match.
+
+**Small, native, and local.** Acroball uses the Mac's built-in PDF engine. Documents are processed on your Mac, opened read-only, and never uploaded by the app. There is no account to create.
+
+## Your page, your light
+
+<table>
+  <tr>
+    <td width="50%"><strong>Dark</strong><br>Dark paper for a quieter screen.</td>
+    <td width="50%"><strong>Sepia</strong><br>Warm pages, with the sidebar tucked away.</td>
+  </tr>
+  <tr>
+    <td><a href="docs/assets/reading-dark.png"><img src="docs/assets/reading-dark.png" alt="Acroball in Dark mode: both the interface and PDF pages use dark colors"></a></td>
+    <td><a href="docs/assets/reading-sepia.png"><img src="docs/assets/reading-sepia.png" alt="Acroball in Sepia mode: warm two-page spread and compact document covers"></a></td>
+  </tr>
+</table>
+
+Choose **Light, Dark, Sepia, or System**. Brightness, contrast, and the original-color override are saved separately for each PDF.
+
+## Open. Settle in. Return.
+
+```mermaid
+flowchart LR
+    A["Open a PDF"] --> B["Choose your layout<br/>and page colors"]
+    B --> C["Read, search,<br/>and switch documents"]
+    C --> D["Reopen at<br/>your saved page"]
+    D --> C
 ```
 
-The app is produced at `.build/Release/Build/Products/Release/Acroball.app`.
-These settings use ad hoc signing for local development. This source release
-does not include an Apple-notarized installer.
+Drag a PDF into the window or press **⌘O**. Use **⌘F** to search and **⌘1 / ⌘2** to fit one or two pages. Remembering your reading position is optional.
 
-## Keyboard shortcuts
+## Small app. Clear numbers.
 
-| Action | Shortcut |
-| --- | --- |
-| Open PDFs | Command-O |
-| Close the current document | Command-W |
-| Find text | Command-F |
-| Next / previous match | Command-G / Shift-Command-G |
-| Fit one page / two pages | Command-1 / Command-2 |
-| Zoom in / out | Command-= / Command-- |
-| Next / previous document | Control-Tab / Shift-Control-Tab |
-| Toggle sidebar | Control-Command-S |
-| Toggle page thumbnails | Option-Command-T |
-| Settings | Command-, |
+| **1.23 MB** | **126 MB** | **1.5 ms** |
+| :---: | :---: | :---: |
+| Universal app bundle | Median resident RAM, 250-page sample | p95 tab-selection work |
 
-## Local data and permissions
+Measured on an **Apple M1 with 16 GB RAM**, running macOS 27.0. App size is uncompressed; RAM comes from three launches with a generated text-only PDF. Tab-selection timing excludes repainting. Scans, photographs, and different Macs can produce different results.
 
-Acroball processes PDFs on your Mac. The app is sandboxed with read-only access
-to files you select and permission to retain security-scoped bookmarks.
+[Measurement details and raw results →](docs/PERFORMANCE.md)
 
-Reading preferences and positions are stored locally. Recent history stores
-file locations and access bookmarks locally so you can reopen a document.
-Use the trash button in the **Recent** sidebar to clear that history; this
-does not delete your PDFs. Turning off **Remember reading position** controls
-saved positions separately from the recent list.
+## Try Acroball
 
-Opening an external link in a PDF can launch another app, such as your browser.
-That app's network activity and privacy settings are separate from Acroball.
+Acroball is currently available **to build from source**. A signed installer has not been published.
 
-## Verification
+1. [Download the source](https://github.com/gitbhanz/Acroball/archive/refs/heads/main.zip) or clone this repository.
+2. Open `Acroball.xcodeproj` in Xcode.
+3. Select **Acroball → My Mac**, then **Run**.
 
-Run the reader checks from the repository root:
+[Build instructions and keyboard shortcuts](docs/DEVELOPMENT.md) · [Report an issue](https://github.com/gitbhanz/Acroball/issues)
 
-```sh
-sh Tests/check-reader.sh
-```
+Acroball focuses on PDF reading. Editing, annotation, and OCR are outside the current feature set.
 
-The suite generates synthetic PDFs under `.build/Checks/Fixtures` and covers
-page fitting, rotation, document switching, search, saved positions, reading
-colors, recent history, and document covers. It also reports document-switch
-timing. The composited-window color checks require macOS 14.4 or later and an
-interactive desktop session; they capture only the test process's own window.
+## Help shape the reader
 
-After building the universal release above, run:
-
-```sh
-sh Tests/check-release.sh .build/Release/Build/Products/Release/Acroball.app
-```
-
-This checks both CPU architectures, the signature, hardened runtime, expected
-sandbox entitlements, excluded source/fixture files, and the bundle's file size.
-It does not establish Developer ID signing or notarization.
-
-## Contributing
-
-Bug reports and focused pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md)
-for build checks and information to include in a report. Use a synthetic or
-publicly shareable PDF when reporting a document-specific issue.
+Found a difficult PDF, a rough edge, or a reading workflow worth improving? [Open an issue](https://github.com/gitbhanz/Acroball/issues) or see the [contribution guide](CONTRIBUTING.md). Please use documents you have permission to share.
 
 ## License
 
-Acroball's own code is available under the [MIT License](LICENSE), including permission
-for commercial use. Please retain the license and copyright notice when
-redistributing the software.
+[MIT](LICENSE). You can use, modify, and redistribute Acroball, including commercially. Keep the copyright and license notice with redistributed copies.
