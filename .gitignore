@@ -1,0 +1,23 @@
+.build/
+Build/
+.DS_Store
+xcuserdata/
+*.xcuserstate
+
+# Local design references; not part of the source distribution.
+/Brand/
+/Design/
+*.fig
+
+# Local settings, credentials, and generated distribution files.
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+*.xcarchive
+*.dSYM/
+*.dmg
+*.pkg
