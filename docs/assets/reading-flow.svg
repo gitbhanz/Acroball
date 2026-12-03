@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="370" viewBox="0 0 800 370" role="img" aria-labelledby="title description">
+  <title id="title">Open. Settle in. Return.</title>
+  <desc id="description">Open a PDF, choose your layout and page colors, read and switch documents, then reopen at your saved page and continue reading.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="#527064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="800" height="370" rx="18" fill="#f8f7f3"/>
+  <g fill="none" stroke="#527064" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M358 91H440"/>
+    <path d="M599 143V201"/>
+    <path d="M442 253H360"/>
+    <path d="M201 305V338H599V307" stroke-dasharray="5 5"/>
+  </g>
+  <g fill="#ffffff" stroke="#d8ddd7">
+    <rect x="44" y="39" width="314" height="104" rx="14"/>
+    <rect x="442" y="39" width="314" height="104" rx="14"/>
+    <rect x="442" y="201" width="314" height="104" rx="14"/>
+    <rect x="44" y="201" width="314" height="104" rx="14"/>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle">
+    <g fill="#527064" font-size="14" font-weight="700" letter-spacing="2">
+      <text x="201" y="64">01 · OPEN</text>
+      <text x="599" y="64">02 · SETTLE IN</text>
+      <text x="599" y="226">03 · READ</text>
+      <text x="201" y="226">04 · RETURN</text>
+    </g>
+    <g fill="#243c32" font-size="25" font-weight="600">
+      <text x="201" y="99">Open a PDF</text>
+      <text x="599" y="99">Make it comfortable</text>
+      <text x="599" y="261">Follow your curiosity</text>
+      <text x="201" y="261">Your place is waiting</text>
+    </g>
+    <g fill="#506057" font-size="17">
+      <text x="201" y="125">Drop a file or press ⌘O</text>
+      <text x="599" y="125">Choose colors, layout, and zoom</text>
+      <text x="599" y="287">Read, search, and switch PDFs</text>
+      <text x="201" y="287">Reopen at your saved page</text>
+    </g>
+  </g>
+</svg>

@@ -49,13 +49,7 @@ Choose **Light, Dark, Sepia, or System**. Brightness, contrast, and the original
 
 ## Open. Settle in. Return.
 
-```mermaid
-flowchart LR
-    A["Open a PDF"] --> B["Choose your layout<br/>and page colors"]
-    B --> C["Read, search,<br/>and switch documents"]
-    C --> D["Reopen at<br/>your saved page"]
-    D --> C
-```
+![Reading flow: open a PDF, choose your layout and page colors, read and switch documents, then return to your saved page](docs/assets/reading-flow.svg)
 
 Drag a PDF into the window or press **⌘O**. Use **⌘F** to search and **⌘1 / ⌘2** to fit one or two pages. Remembering your reading position is optional.
 
