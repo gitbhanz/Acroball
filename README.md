@@ -24,13 +24,19 @@ A small, native PDF reader for Mac. Comfortable colors. A familiar place to retu
 
 ## Why Acroball?
 
+If Acrobat Reader feels like too much for everyday reading, Acroball keeps the essentials close: your documents, your page, and your reading controls.
+
+**Lightweight by design.** The measured universal Mac app is just **1.23 MB**, built on the Mac's own PDF engine. See the [measurements below](#small-app-clear-numbers) for size, memory, and document-switching results.
+
+**A clean UI, with room for the page.** Switch between open PDFs by their covers, collapse the sidebar, or fit one or two pages. Search selectable text and jump straight to a match.
+
+**Open source under MIT.** Read the code, adapt the reader to your needs, or help improve it. The [source](Acroball) and [license](LICENSE) are here for everyone to inspect.
+
 **Comfort reaches the page.** Dark and Sepia change the PDF's page colors. Adjust brightness and contrast for each document, or switch back to its original colors.
 
 **Your place stays with you.** Switch between PDFs with their own page and zoom positions. Reopen a document at your saved reading position, and find recent files from the last 30 days.
 
-**Give the words some space.** Fit one page or a two-page spread. Collapse the sidebar to a slim cover rail. Search selectable text and jump straight to a match.
-
-**Small, native, and local.** Acroball uses the Mac's built-in PDF engine. Documents are processed on your Mac, opened read-only, and never uploaded by the app. There is no account to create.
+**Local reading, without an account.** Documents are processed on your Mac, opened read-only, and never uploaded by the app. Open a PDF and start reading; there is no sign-in step.
 
 ## Your page, your light
 
@@ -47,10 +53,6 @@ A small, native PDF reader for Mac. Comfortable colors. A familiar place to retu
 
 Choose **Light, Dark, Sepia, or System**. Brightness, contrast, and the original-color override are saved separately for each PDF.
 
-## Open. Settle in. Return.
-
-Drag a PDF into the window or press **⌘O**. Use **⌘F** to search and **⌘1 / ⌘2** to fit one or two pages. Remembering your reading position is optional.
-
 ## Small app. Clear numbers.
 
 | **1.23 MB** | **126 MB** | **1.5 ms** |
@@ -60,6 +62,15 @@ Drag a PDF into the window or press **⌘O**. Use **⌘F** to search and **⌘1 
 Measured on an **Apple M1 with 16 GB RAM**, running macOS 27.0. App size is uncompressed; RAM comes from three launches with a generated text-only PDF. Tab-selection timing excludes repainting. Scans, photographs, and different Macs can produce different results.
 
 [Measurement details and raw results →](docs/PERFORMANCE.md)
+
+### Storage context: Acroball and Acrobat Reader
+
+| macOS storage reference | Figure |
+| --- | ---: |
+| Acroball's measured universal app bundle | **1.23 MB** |
+| Adobe's published available-disk-space requirement for Acrobat Reader | **1 GB** |
+
+The Adobe figure is required free space, not a measured app bundle. This provides storage context; it is not a comparison of RAM use or speed. [Adobe's official requirements](https://helpx.adobe.com/reader/desktop/system-requirements.html) · [Measurement notes](docs/PERFORMANCE.md#acrobat-reader-storage-context).
 
 ## Try Acroball
 

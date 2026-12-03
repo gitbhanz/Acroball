@@ -52,8 +52,8 @@ those 15 reading samples, not continuous peak monitoring.
 
 These results describe a stationary text PDF in Light mode. Image-heavy scans,
 multiple documents, rapid scrolling, display scale, Dark/Sepia rendering,
-background system load, and OS version can change memory usage. No comparison
-with another reader was performed.
+background system load, and OS version can change memory usage. No runtime
+comparison with another reader was performed.
 
 ### Document switching
 
@@ -62,6 +62,19 @@ a short rotation fixture. The timer surrounds the document-selection call;
 it excludes asynchronous drawing and display refresh. This measures selection
 work, not end-to-end visual latency. The suite also checked all 250 search
 matches after repeated switches.
+
+## Acrobat Reader storage context
+
+Adobe's [official Acrobat Reader requirements](https://helpx.adobe.com/reader/desktop/system-requirements.html),
+checked on 2026-12-03, list **1 GB of available disk space** for macOS. The page
+was updated on 2026-11-05.
+
+The README places that published requirement alongside Acroball's measured
+**1.23 MB universal app bundle**. Required free disk space and measured bundle
+files are different quantities, so this is storage context rather than an
+equivalent installed-size test. It does not support a "times smaller" claim.
+Acrobat Reader was not benchmarked with our test PDF; no relative memory or
+speed claim is made.
 
 ## Reproduce
 
