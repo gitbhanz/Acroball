@@ -100,10 +100,6 @@ private struct DocumentRail: View {
                     if let id { scroll.scrollTo(id) }
                 }
             }
-            if let version = workspace.availableUpdate {
-                IconButton("Update to " + version + " and restart", symbol: "arrow.down.circle") { workspace.installUpdate?() }
-                    .padding(.bottom, 8)
-            }
         }
     }
 }
@@ -212,14 +208,6 @@ struct Sidebar: View {
                 }.padding(.horizontal, 14).padding(.bottom, 12)
             }
             Divider()
-            if let version = workspace.availableUpdate {
-                Button { workspace.installUpdate?() } label: {
-                    Label("Update and Restart", systemImage: "arrow.down.circle")
-                }
-                .buttonStyle(.plain).font(.system(size: 12, weight: .medium))
-                .help("Update to " + version + " and reopen your documents")
-                .padding(.horizontal, 14).padding(.top, 10)
-            }
             HStack(spacing: 4) {
                 Menu {
                     ForEach(ReaderAppearance.allCases) { mode in

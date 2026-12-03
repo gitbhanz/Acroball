@@ -42,44 +42,6 @@ extension ReaderChecks {
         restarted.close(other)
         try check(RecentHistory(file: disk).items.isEmpty, "Saving position and closing a tab cannot resurrect cleared history")
         restarted.enqueue([first, other])
-        try await wait { !restarted.opening }
-        restarted.remembersPlace = true
-        let updateWindow = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 680, height: 490),
-                                    styleMask: [.borderless], backing: .buffered, defer: false)
-        updateWindow.contentView = restarted.canvas
-        await settle()
-        restarted.fit(.single)
-        // A middle page avoids PDFKit clamping the last page against the viewport bottom.
-        restarted.go(to: 2)
-        await settle()
-        try check(restarted.canvas.place()?.page == 1, "Update handoff starts on the rotated document's middle page")
-        restarted.select(first)
-        restarted.go(to: 4)
-        await settle()
-        restarted.clearRecentHistory()
-        let snapshot = root.appendingPathComponent(suite + "-update.plist")
-        defer { try? FileManager.default.removeItem(at: snapshot) }
-        try UpdateSession.save(restarted, to: snapshot, build: "11")
-        guard let update = UpdateSession.take(from: snapshot, build: "12") else { throw Failure(description: "Missing restart snapshot") }
-        try check(!FileManager.default.fileExists(atPath: snapshot.path), "A new build consumes its restart snapshot once")
-        let restored = Workspace(defaults: defaults, historyFile: disk)
-        updateWindow.contentView = restored.canvas
-        restored.restore(update)
-        try await wait { !restored.opening }
-        try check(restored.tabs.map(\.id) == [first, other] && restored.activeID == first &&
-                  restored.tabs.map(\.place.page) == [3, 1] && restored.recent.items.isEmpty,
-                  "Update restoration keeps tab order, selection and reading positions while honoring cleared history (pages: \(restored.tabs.map(\.place.page)), selection: \(restored.activeID == first), recents: \(restored.recent.items.count), order: \(restored.tabs.map(\.id) == [first, other]))")
-        restarted.remembersPlace = false
-        try UpdateSession.save(restarted, to: snapshot, build: "12")
-        let privateSession = UpdateSession.take(from: snapshot, build: "13")
-        try check(privateSession?.files.count == 2 && privateSession?.files.allSatisfy { $0.place == nil } == true,
-                  "Disabling reading position excludes all positions from the update handoff")
-        try UpdateSession.save(restarted, to: snapshot, build: "13")
-        try check(UpdateSession.take(from: snapshot, build: "13") == nil && !FileManager.default.fileExists(atPath: snapshot.path),
-                  "An abandoned update discards its one-time bookmarks")
-        restarted.close(first)
-        restarted.close(other)
-        restarted.enqueue([first, other])
         restarted.clearRecentHistory()
         try await wait { !restarted.opening }
         try check(restarted.recent.items.isEmpty && !FileManager.default.fileExists(atPath: disk.path),

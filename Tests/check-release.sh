@@ -5,7 +5,7 @@ app="${1:-Build/Acroball.app}"
 codesign --verify --deep --strict "$app"
 python3 - "$app" <<'PY'
 from pathlib import Path
-import base64, plistlib, subprocess, sys
+import plistlib, subprocess, sys
 app = Path(sys.argv[1])
 exe = app/'Contents/MacOS/Acroball'
 def run(*args):
@@ -14,26 +14,19 @@ archs = set(run('lipo','-archs',exe).stdout.decode().split())
 assert archs == {'arm64','x86_64'}, archs
 rights = plistlib.loads(run('codesign','-d','--entitlements',':-',app).stdout)
 info = plistlib.loads((app/'Contents/Info.plist').read_bytes())
-identifier = info['CFBundleIdentifier']
-assert rights == {'com.apple.security.app-sandbox':True,'com.apple.security.files.user-selected.read-only':True,'com.apple.security.files.bookmarks.app-scope':True,
-                  'com.apple.security.temporary-exception.mach-lookup.global-name':[identifier+'-spks', identifier+'-spki']}, rights
-for key in ('SUEnableAutomaticChecks','SUAllowsAutomaticUpdates','SUAutomaticallyUpdate','SUSendsSystemProfile','SUShowReleaseNotes'):
-    assert info[key] is False, key
-for key in ('SUEnableInstallerLauncherService','SUEnableDownloaderService','SURequireSignedFeed','SUVerifyUpdateBeforeExtraction'):
-    assert info[key] is True, key
-assert info['SUFeedURL'].startswith('https://') and len(base64.b64decode(info['SUPublicEDKey'],validate=True)) == 32
-framework = app/'Contents/Frameworks/Sparkle.framework'
-assert set(run('lipo','-archs',framework/'Sparkle').stdout.decode().split()) == archs
-assert '@rpath/Sparkle.framework/' in run('otool','-L',exe).stdout.decode()
-notices = app/'Contents/Resources/ThirdPartyLicenses.txt'
-assert notices.is_file() and 'EXTERNAL LICENSES' in notices.read_text(), 'Missing third-party license notices'
-for helper in ('Autoupdate','Updater.app','XPCServices/Installer.xpc','XPCServices/Downloader.xpc'):
-    run('codesign','--verify','--strict',framework/helper)
+expected_rights = {'com.apple.security.app-sandbox': True, 'com.apple.security.files.user-selected.read-only': True,
+                   'com.apple.security.files.bookmarks.app-scope': True}
+assert rights == expected_rights, rights
+assert not any(key.startswith('SU') for key in info), 'Unexpected updater configuration'
+assert not any(p.suffix in {'.framework', '.xpc', '.appex'} for p in app.rglob('*')), 'Unexpected embedded component'
+libraries = run('otool','-arch','arm64','-L',exe).stdout.decode().splitlines()[1:]
+for line in libraries:
+    library = line.strip().split(' (compatibility')[0]
+    assert library.startswith(('/usr/lib/', '/System/Library/')), library
 signature = run('codesign','-dvv',app).stderr.decode()
 assert 'runtime)' in signature,signature
 files = [p for p in app.rglob('*') if p.is_file() and not p.is_symlink()]
 assert not any(p.suffix.lower() in {'.fig','.pdf','.swift','.dylib'} for p in files)
 total = sum(p.stat().st_size for p in files)
-sparkle = sum(p.stat().st_size for p in files if framework in p.parents)
-print(f'Universal release: {total:,} bytes ({sparkle:,} bytes of Sparkle). Verified hardened runtime, sandbox, signed-feed settings, helpers, and read-only PDF access.')
+print(f'Universal reader: {total:,} bytes. Verified signature, hardened runtime, read-only PDF access, and system-only dependencies.')
 PY

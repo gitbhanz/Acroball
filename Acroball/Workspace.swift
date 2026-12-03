@@ -50,8 +50,6 @@ final class Workspace: NSObject, ObservableObject, PDFViewDelegate {
     @Published var showsThumbnails = false
     @Published var showsSearch = false
     @Published var showsSettings = false
-    @Published var availableUpdate: String?
-    var installUpdate: (() -> Void)?
     @Published private(set) var opening = false
     @Published var theme: ReaderAppearance { didSet { defaults.set(theme.rawValue, forKey: "appearance"); applyTheme() } }
     @Published private(set) var fileDisplay = FileDisplay()
@@ -79,9 +77,6 @@ final class Workspace: NSObject, ObservableObject, PDFViewDelegate {
         let url: URL
         let generation: UInt
         let recentID: URL?
-        var restoring = false
-        var place: ReadingPlace?
-        var finalSelection: URL?
     }
     private var queue = [OpenRequest]()
     var active: ReaderTab? { tabs.first { $0.id == activeID } }
@@ -179,35 +174,10 @@ final class Workspace: NSObject, ObservableObject, PDFViewDelegate {
 
     private func enqueue(_ urls: [URL], replacing recentID: URL?) {
         queue += urls.filter(\.isFileURL).map { OpenRequest(url: $0, generation: recent.generation, recentID: recentID) }
-        startOpening()
-    }
-
-    func restore(_ session: UpdateSession) {
-        var requests = [OpenRequest]()
-        var selected: URL?
-        for file in session.files {
-            var stale = false
-            guard let url = try? URL(resolvingBookmarkData: file.bookmark, options: [.withSecurityScope, .withoutUI, .withoutMounting],
-                                     relativeTo: nil, bookmarkDataIsStale: &stale), url.isFileURL else { continue }
-            if file.selected { selected = url.standardizedFileURL.resolvingSymlinksInPath() }
-            requests.append(OpenRequest(url: url, generation: recent.generation, recentID: nil, restoring: true,
-                                        place: remembersPlace ? file.place : nil))
-        }
-        guard !requests.isEmpty else { return }
-        requests[requests.count - 1].finalSelection = selected
-        queue.insert(contentsOf: requests, at: 0)
-        startOpening()
-    }
-
-    private func startOpening() {
         guard !opening, !queue.isEmpty else { return }
         opening = true
         Task {
-            while !queue.isEmpty {
-                let request = queue.removeFirst()
-                await open(request)
-                if let id = request.finalSelection, tabs.contains(where: { $0.id == id }) { select(id) }
-            }
+            while !queue.isEmpty { await open(queue.removeFirst()) }
             opening = false
         }
     }
@@ -221,19 +191,18 @@ final class Workspace: NSObject, ObservableObject, PDFViewDelegate {
         } else {
             let doc = await Task.detached(priority: .userInitiated) { PDFDocument(url: url) }.value
             guard let doc else {
-                if request.restoring { return }
                 if let id = request.recentID {
                     if request.generation == recent.generation { locateRecent(id) }
                 } else { reportUnreadable(url) }
                 return
             }
             if doc.isLocked && !unlock(doc, name: url.lastPathComponent) { return }
-            guard doc.pageCount > 0 else { if !request.restoring { reportUnreadable(url) }; return }
-            add(doc, at: url, access: access, initialPlace: request.place)
+            guard doc.pageCount > 0 else { reportUnreadable(url); return }
+            add(doc, at: url, access: access)
         }
         sidebarTab = .open
         // Clearing history also invalidates opens that were already waiting on disk I/O.
-        if !request.restoring && request.generation == recent.generation { recent.record(input, id: url, replacing: request.recentID) }
+        if request.generation == recent.generation { recent.record(input, id: url, replacing: request.recentID) }
     }
 
     nonisolated static func isAllowedExternalLink(_ url: URL) -> Bool {
@@ -274,12 +243,12 @@ final class Workspace: NSObject, ObservableObject, PDFViewDelegate {
         alert.runModal()
     }
 
-    func add(_ document: PDFDocument, at url: URL, access: DocumentAccess? = nil, initialPlace: ReadingPlace? = nil) {
+    func add(_ document: PDFDocument, at url: URL, access: DocumentAccess? = nil) {
         if !tabs.contains(where: { $0.id == url }) {
             let place = (remembersPlace ? defaults.data(forKey: ReaderTab.positionKey(url)) : nil).flatMap {
                 try? JSONDecoder().decode(ReadingPlace.self, from: $0)
             }
-            tabs.append(ReaderTab(id: url, document: document, access: access, place: initialPlace ?? place ?? ReadingPlace()))
+            tabs.append(ReaderTab(id: url, document: document, access: access, place: place ?? ReadingPlace()))
         }
         select(url)
     }

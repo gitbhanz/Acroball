@@ -4,18 +4,12 @@ import SwiftUI
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuItemValidation {
     private lazy var workspace = Workspace()
-    private lazy var updates = AppUpdates(workspace: workspace)
     private var window: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         installMenus()
         showWindow()
         NSApp.activate(ignoringOtherApps: true)
-        if let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String,
-           let session = UpdateSession.take(from: UpdateSession.location, build: build) {
-            workspace.restore(session)
-        }
-        DispatchQueue.main.async { self.updates.launch() }
     }
 
     private func showWindow() {
@@ -109,7 +103,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         let app = menu("Acroball")
         item(app, "About Acroball", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), responder: true)
         item(app, "Settings…", #selector(settings), ",")
-        item(app, "Check for Updates…", #selector(checkForUpdates))
         app.addItem(.separator())
         item(app, "Hide Acroball", #selector(NSApplication.hide(_:)), "h", responder: true)
         item(app, "Quit Acroball", #selector(NSApplication.terminate(_:)), "q", responder: true)
@@ -154,7 +147,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
 
     @objc private func openFiles() { showWindow(); workspace.chooseFiles() }
     @objc private func settings() { showWindow(); workspace.showsSettings = true }
-    @objc private func checkForUpdates() { updates.checkManually() }
     @objc private func closeTab() {
         if let id = workspace.activeID { workspace.close(id) } else { window?.performClose(nil) }
     }

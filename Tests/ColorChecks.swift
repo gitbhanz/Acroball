@@ -86,7 +86,18 @@ extension ReaderChecks {
             config.width = Int(view.bounds.width); config.height = Int(view.bounds.height)
             config.showsCursor = false; config.ignoreShadowsSingleWindow = true
             config.colorSpaceName = CGColorSpace.sRGB
-            let shot = try await SCScreenshotManager.captureImage(contentFilter: SCContentFilter(desktopIndependentWindow: own), configuration: config)
+            let filter = SCContentFilter(desktopIndependentWindow: own)
+            func capture() async throws -> CGImage {
+                // ScreenCaptureKit can transiently fail to start this window's stream during a repaint.
+                for _ in 0..<3 {
+                    do { return try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config) }
+                    catch let error as NSError where error.domain == SCStreamErrorDomain && error.code == -3811 {
+                        await settle(0.3)
+                    }
+                }
+                return try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+            }
+            let shot = try await capture()
             let rep = NSBitmapImageRep(cgImage: shot)
             let p = view.convert(CGPoint(x: 200, y: 200), from: doc.page(at: 0)!)
             return rgb(rep,p.x/view.bounds.width,(view.isFlipped ? p.y : view.bounds.height-p.y)/view.bounds.height)

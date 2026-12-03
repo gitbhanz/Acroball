@@ -16,8 +16,7 @@ personal information from screenshots and logs, including local file paths.
 ## Develop and verify
 
 Follow the build instructions in [README.md](README.md). The app uses Apple's
-system frameworks and a pinned Sparkle dependency for updates. Preserve the
-package lockfile and bundled third-party notices.
+system frameworks.
 
 - Preserve sandboxing, read-only document access, and the balance of
   security-scoped resource access.
@@ -41,7 +40,6 @@ explicitly if you could not run its window-capture checks.
 | `Acroball/` | App source, entitlements, and assets |
 | `Acroball.xcodeproj/` | Xcode project and shared scheme |
 | `Tests/` | Local verification scripts and synthetic fixture generators |
-| `.github/workflows/`, `Release/` | Signed-release publishing workflow and script |
 | `.build/`, `Build/` | Ignored local build products |
 
 Local design-reference directories and Figma files are excluded from Git and

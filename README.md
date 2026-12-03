@@ -26,9 +26,7 @@ requires the full Xcode installation and its macOS SDK. This checkout was
 validated with Xcode 27.2.
 
 Open `Acroball.xcodeproj`, select the **Acroball** scheme and **My Mac**, then
-choose **Product > Run**. Xcode resolves the pinned Sparkle 2.10.1 update
-framework through Swift Package Manager; the first build requires internet
-access. Commit `Package.resolved` when intentionally changing this dependency.
+choose **Product > Run**. Acroball builds with Apple’s system frameworks.
 
 To build a universal release from the repository root:
 
@@ -71,17 +69,6 @@ Use the trash button in the **Recent** sidebar to clear that history; this
 does not delete your PDFs. Turning off **Remember reading position** controls
 saved positions separately from the recent list.
 
-The current source includes Sparkle update support. It checks the project's
-GitHub release feed at launch and when you choose **Check for Updates**.
-Update checks contact GitHub; the app does not upload your PDFs. Sparkle's
-system-profile reporting is disabled. Installing an update can temporarily
-save open-document bookmarks and reading positions locally for restoration
-after restart.
-
-This initial source publication does not provide a downloadable update or a
-live signed update feed. End-to-end update installation needs a separately
-prepared, signed release.
-
 Opening an external link in a PDF can launch another app, such as your browser.
 That app's network activity and privacy settings are separate from Acroball.
 
@@ -109,20 +96,6 @@ This checks both CPU architectures, the signature, hardened runtime, expected
 sandbox entitlements, excluded source/fixture files, and the bundle's file size.
 It does not establish Developer ID signing or notarization.
 
-## Distribution workflow
-
-The repository includes a tag-triggered workflow in
-[`.github/workflows/release.yml`](.github/workflows/release.yml) and its
-[publishing script](Release/publish.sh). It is separate from building the
-source locally. Publishing a signed installer and update feed requires the
-Apple signing/notarization credentials and Sparkle signing key referenced by
-that workflow to be configured as GitHub environment secrets. Do not commit
-those credentials to the repository.
-
-The workflow runs for version tags such as `v1.0.0`; a push to the default
-branch does not publish a binary. Its signing, notarization, and public update
-delivery have not been validated by the local checks above.
-
 ## Contributing
 
 Bug reports and focused pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md)
@@ -134,6 +107,3 @@ publicly shareable PDF when reporting a document-specific issue.
 Acroball's own code is available under the [MIT License](LICENSE), including permission
 for commercial use. Please retain the license and copyright notice when
 redistributing the software.
-
-Sparkle and its included components retain their own notices, reproduced in
-[ThirdPartyLicenses.txt](Acroball/ThirdPartyLicenses.txt).
